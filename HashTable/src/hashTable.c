@@ -60,7 +60,7 @@ static int ht_get_hash(const char *string, const int num_buckets, const int coll
     if (collisions == 0)
         return hash_a;
 
-    const int hash_b = ht_hash(string, HT_PRIME_B, num_buckets);
+    const int hash_b = ht_hash(string, HT_PRIME_B, num_buckets - 1); // cannot have hash_b+1 be a multiple of num_buckets b.c. of % in next line
     
     return (hash_a + (collisions * (hash_b + 1))) % num_buckets;    // hashb+1 so we dont keep trying the same hash if hashb=0
 }
